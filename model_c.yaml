@@ -1,0 +1,43 @@
+#Author: Doran Huh [dhuh@student.unimelb.edu.au]
+
+name: "model_b"
+description: "Public Goods in the RBC model for part(b)"
+variables: [ y, c, n, k, inv, g, lambd ]
+parameters: [ alpha, beta, delta, phi, rho_g, sigma_g, g_y_star ]
+shocks: [ e_g ]
+
+definitions: |
+    from jax.numpy import log, exp
+
+equations:
+    ~ y = k**(alpha)*n**(1-alpha)  # prod function
+    ~ c + kPrime + g = y + ( 1- delta )*k # resource constraint
+    ~ c = (g/gSS) * 1/lambd   # dL/dc
+    ~ n**(1/phi+alpha) = lambd*(k**alpha*(1-alpha))  # labour EU
+    ~ lambd = lambdPrime*beta*(alpha*kPrime**(alpha-1)*nPrime**(1-alpha)+1-delta)  # EU
+    ~ inv =  kPrime - (1 - delta)*k # investment
+    ~ log(g) = (1-rho_g)*log(g_y_star*ySS) + rho_g*log(gLag) + e_g  # exogenous stochastic AR(1)
+
+
+steady_state:
+    fixed_values:
+        # parameters
+        alpha: 0.3333333333
+        beta: 0.99
+        delta: 0.025
+        phi: 1
+        rho_g: 0.8
+        sigma_g: 0.01
+        g_y_star: 0.2
+
+        # steady state values
+
+
+    init_guesses: # the default initial guess for values not specified here is always 0.95
+        lambd: 0.5
+        n: 1.0886
+        y: 3.3546
+        k: 31.8564
+        c: 1.8873
+        g: 0.6709
+        inv: 0.7964
